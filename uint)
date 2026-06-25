@@ -1,0 +1,4 @@
+  File "<string>", line 1
+    from omni.tools.crypto.contract_analyzer import analyze_contract; src = 'pragma solidity 0.7.6;\ncontract V {\n    mapping(address = public bal;\n    function withdraw() public {\n        uint amt = bal[msg.sender];\n        (bool ok,) = msg.sender.call{value: amt}(" \);\n
+                                                                            ^
+SyntaxError: unterminated string literal (detected at line 1)

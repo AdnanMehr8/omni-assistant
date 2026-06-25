@@ -1,0 +1,32 @@
+# Sample two-link planar arm.
+# Body-frame screw axes (Blist) and home configuration (M) for the
+# 2-link arm from Modern Robotics §4.1 example.
+# All units SI (meters, radians).
+#
+# Convention: Blist columns are 6-vectors [ω, v] for each joint screw,
+# expressed in the body frame. thetalist is [θ1, θ2] in radians.
+
+arm: two_link
+description: Planar 2-link arm, link lengths L1=1.0m, L2=0.5m.
+M:
+  # End-effector home pose (4x4 SE(3)) at thetip when θ1=θ2=0
+  # - identity rotation, translation [L1+L2, 0, 0]
+  type: matrix
+  data: [[1, 0, 0, 1.5],
+         [0, 1, 0, 0.0],
+         [0, 0, 1, 0.0],
+         [0, 0, 0, 1.0]]
+Blist:
+  # Body-frame screw axes. Both joints are revolute about the world z-axis
+  # at the shoulder, then at the elbow.
+  type: list
+  data:
+    - [0, 0, 1, 0, 1.0, 0]   # joint 1: ω=[0,0,1], q=[0,1,0]
+    - [0, 0, 1, 0, 0.5, 0]   # joint 2: ω=[0,0,1], q=[0,0.5,0]
+
+limits:
+  theta_min: [-3.14159, -3.14159]
+  theta_max: [ 3.14159,  3.14159]
+
+default_initial:
+  thetalist: [0.0, 0.0]

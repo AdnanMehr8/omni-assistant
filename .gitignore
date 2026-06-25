@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+.env
+
+# Node / Electron
+node_modules/
+frontend/dist/
+electron/dist/
+electron/out/
+
+# Build / distribution
+dist/
+build/
+*.egg-info/
+*.whl
+
+# Data (local sqlite + chroma)
+data/omni.db
+data/omni.db-journal
+data/chroma/
+data/omni_jobs.db
+data/omni_jobs.db-journal
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db

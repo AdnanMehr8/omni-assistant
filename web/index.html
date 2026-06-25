@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OMNI — Your AI Desktop Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <span class="nav-brand">⚡ OMNI</span>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#download">Download</a>
+      </div>
+      <a href="#download" class="btn-primary btn-small">Get OMNI</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <span class="hero-badge">v0.1 — Now Available</span>
+      <h1>Your AI Desktop<br /><span class="gradient-text">Studio</span></h1>
+      <p class="hero-sub">
+        One native app for AI-powered coding,<br />
+        intelligent chat with filesystem access,<br />
+        and universal messaging — all on your machine.
+      </p>
+      <div class="hero-actions">
+        <a href="#download" class="btn-primary btn-large">Download Free</a>
+        <a href="#features" class="btn-secondary btn-large">See Features</a>
+      </div>
+      <p class="hero-os">Windows · macOS · Linux</p>
+    </div>
+  </section>
+
+  <section id="features" class="features">
+    <div class="section-label">Features</div>
+    <h2 class="section-title">Everything you need,<br />one native app.</h2>
+
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-icon">💬</div>
+        <h3>Codex-Style Chat</h3>
+        <p>AI chat that reads and writes your project files. Execute shell commands, apply patches, search code — all from the composer.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">⌨️</div>
+        <h3>VS Code Editor</h3>
+        <p>Full Monaco editor with multi-tab support, file explorer, integrated terminal, and live preview. Supports 100+ languages.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📂</div>
+        <h3>Native Filesystem</h3>
+        <p>Open any folder, read and write files with atomic saves, gitignore-aware file trees, and drag-and-drop from your OS.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🤖</div>
+        <h3>Multi-Provider AI</h3>
+        <p>Routes across 9 LLM providers — NVIDIA NIM, Groq, Together, Fireworks, Google AI, OpenRouter, HuggingFace, Replicate, Cloudflare.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔗</div>
+        <h3>OpenClaw Channels</h3>
+        <p>Built-in OpenClaw gateway. Chat on WhatsApp, Telegram, Discord, and 20+ platforms — all from one unified inbox.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🧠</div>
+        <h3>Persistent Memory</h3>
+        <p>Dual-write memory system (SQLite + vector search) that remembers context across sessions with automatic curation.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔐</div>
+        <h3>Approval Gates</h3>
+        <p>Every shell exec, file patch, and external call goes through configurable approval rules. Your machine, your control.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🦾</div>
+        <h3>ROS2 Robotics</h3>
+        <p>Connect to real ROS2 robots. Navigation stack, arm kinematics, SLAM, and mission planning from your desktop.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="showcase">
+    <div class="section-label">See It in Action</div>
+    <h2 class="section-title">A desktop app that<br />feels like home.</h2>
+    <div class="showcase-grid">
+      <div class="showcase-card">
+        <div class="showcase-screenshot">
+          <div class="mock-screenshot">
+            <div class="mock-topbar">
+              <span style="color:#58a6ff;font-weight:600">⚡ OMNI</span>
+              <div class="mock-tabs"><span class="mock-tab active">💬 Chat</span><span class="mock-tab">⌨️ Code</span><span class="mock-tab">⚙️ Settings</span></div>
+            </div>
+            <div class="mock-body" style="padding:16px">
+              <div class="mock-msg user">Can you refactor this function to use async/await?</div>
+              <div class="mock-msg assistant" style="margin-top:8px">Sure! Here's the refactored version...</div>
+            </div>
+          </div>
+        </div>
+        <p>AI Chat — ask, edit, execute</p>
+      </div>
+      <div class="showcase-card">
+        <div class="showcase-screenshot">
+          <div class="mock-screenshot">
+            <div class="mock-editor">
+              <div class="mock-line-nums"><span>1</span><span>2</span><span>3</span><span>4</span></div>
+              <div class="mock-code">
+                <span style="color:#c9d1d9">import </span><span style="color:#d2a8ff">numpy </span><span style="color:#c9d1d9">as np</span>
+                <span style="color:#ffa657">def </span><span style="color:#d2a8ff">compute_kinematics</span><span style="color:#c9d1d9">():</span>
+                <span style="color:#c9d1d9">  return np.array([</span><span style="color:#79c0ff">0.1</span><span style="color:#c9d1d9">, </span><span style="color:#79c0ff">0.2</span><span style="color:#c9d1d9">, </span><span style="color:#79c0ff">0.3</span><span style="color:#c9d1d9">])</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p>Code Editor — Monaco + live preview</p>
+      </div>
+      <div class="showcase-card">
+        <div class="showcase-screenshot">
+          <div class="mock-screenshot">
+            <div class="mock-topbar"><span style="color:#58a6ff;font-weight:600;font-size:11px">📡 Channels</span></div>
+            <div class="mock-body" style="padding:8px;font-size:11px">
+              <div class="mock-channel"><span class="status-dot green"></span> WhatsApp · Alice</div>
+              <div class="mock-channel"><span class="status-dot green"></span> Telegram · Dev group</div>
+              <div class="mock-channel"><span class="status-dot green"></span> Discord · #omni-users</div>
+            </div>
+          </div>
+        </div>
+        <p>Unified inbox — OpenClaw channels</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing" class="pricing">
+    <div class="section-label">Pricing</div>
+    <h2 class="section-title">Free to use.<br />Pay only for what you need.</h2>
+    <div class="pricing-grid">
+      <div class="pricing-card featured">
+        <div class="pricing-badge">Free</div>
+        <h3>Starter</h3>
+        <div class="pricing-amount">$0</div>
+        <p class="pricing-desc">Everything you need to get started</p>
+        <ul class="pricing-features">
+          <li>Full AI chat with 9 providers</li>
+          <li>VS Code editor + live preview</li>
+          <li>Local filesystem access</li>
+          <li>Approval gates & rules</li>
+          <li>OpenClaw gateway (self-hosted)</li>
+          <li>Persistent memory (local)</li>
+        </ul>
+        <a href="#download" class="btn-primary btn-large" style="width:100%">Download Free</a>
+      </div>
+      <div class="pricing-card">
+        <div class="pricing-badge">Coming Soon</div>
+        <h3>Pro</h3>
+        <div class="pricing-amount">$9<span style="font-size:14px;color:var(--muted-2)">/mo</span></div>
+        <p class="pricing-desc">For power users and teams</p>
+        <ul class="pricing-features">
+          <li>Everything in Starter</li>
+          <li>SaaS hosted memory sync</li>
+          <li>Team workspaces</li>
+          <li>Priority LLM routing</li>
+          <li>ROS2 cloud bridge</li>
+          <li>Slack/MS Teams integration</li>
+        </ul>
+        <button class="btn-secondary btn-large" style="width:100%" disabled>Join Waitlist</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="download" class="download">
+    <div class="section-label">Get Started</div>
+    <h2 class="section-title">Download OMNI</h2>
+    <p class="download-sub">Available for all major platforms. Your data stays on your machine.</p>
+    <div class="download-grid">
+      <a href="#" class="download-card" onclick="alert('Windows installer coming soon. For now, clone the repo and run `npm run dev` in app/renderer/')">
+        <div class="download-icon">🪟</div>
+        <h3>Windows</h3>
+        <p>OMNI Setup.exe</p>
+        <span class="download-badge">NSIS Installer</span>
+      </a>
+      <a href="#" class="download-card" onclick="alert('macOS build coming soon. For now, clone the repo and run `npm run dev` in app/renderer/')">
+        <div class="download-icon">🍎</div>
+        <h3>macOS</h3>
+        <p>OMNI.dmg</p>
+        <span class="download-badge">Apple Silicon + Intel</span>
+      </a>
+      <a href="#" class="download-card" onclick="alert('Linux build coming soon. For now, clone the repo and run `npm run dev` in app/renderer/')">
+        <div class="download-icon">🐧</div>
+        <h3>Linux</h3>
+        <p>OMNI.AppImage</p>
+        <span class="download-badge">AppImage</span>
+      </a>
+      <a href="https://github.com" target="_blank" class="download-card">
+        <div class="download-icon">📦</div>
+        <h3>Source</h3>
+        <p>GitHub Repository</p>
+        <span class="download-badge">MIT License</span>
+      </a>
+    </div>
+    <div class="install-note">
+      <h4>⚡ Quick Start (CLI)</h4>
+      <pre><code>git clone https://github.com/your-org/omni-assistant
+cd omni-assistant
+pip install -e .
+omni daemon</code></pre>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="nav-brand">⚡ OMNI</span>
+        <p>Your AI Desktop Studio. Built with ❤️ for developers.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>Product</h4>
+          <a href="#features">Features</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#download">Download</a>
+        </div>
+        <div class="footer-col">
+          <h4>Resources</h4>
+          <a href="#">Documentation</a>
+          <a href="#">GitHub</a>
+          <a href="#">Community</a>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+          <a href="#">License (MIT)</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 OMNI Assistant. Open source under MIT.</p>
+    </div>
+  </footer>
+</body>
+</html>

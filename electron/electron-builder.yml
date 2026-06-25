@@ -1,0 +1,44 @@
+appId: com.omni.assistant
+productName: OMNI
+directories:
+  output: dist-electron
+  buildResources: assets
+files:
+  - "**/*"
+  - "!**/*.map"
+asar: true
+extraResources:
+  - "../dist/omni-backend/**"    # PyInstaller-bundled backend (preferred)
+  - "../src/omni/**"             # Fallback: Python source
+  - "../config/**"
+  - "../data/**"
+  - "../app/renderer/dist/**"    # Built frontend
+win:
+  target: nsis
+  icon: assets/icon.ico
+  artifactName: "${name}-${version}-setup.${ext}"
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  deleteAppDataOnUninstall: false
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: OMNI
+mac:
+  target: dmg
+  icon: assets/icon.icns
+  category: public.app-category.developer-tools
+  artifactName: "${name}-${version}.${ext}"
+linux:
+  target: AppImage
+  icon: assets/icon.png
+  category: Development
+  artifactName: "${name}-${version}.${ext}"
+protocols:
+  - name: OMNI Assistant URL
+    schemes: [omni-assistant]
+publish:
+  provider: github
+  owner: your-org
+  repo: omni-assistant
+  releaseType: draft

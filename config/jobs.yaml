@@ -1,0 +1,35 @@
+# Default Celery beat schedule for OMNI-ASSISTANT continuous work.
+# Loaded by src/omni/work/scheduler.py on daemon/beat startup.
+# Users may add their own jobs via `omni jobs create` (those go to the JobStore
+# in SQLite, not this file). This file seeds the "housekeeping" jobs.
+
+beat_schedule:
+  # Nightly memory maintenance — runs the curator (eviction, dedup, promotion).
+  # Cron: every day at 03:00 local time.
+  nightly-memory-curator:
+    task: omni.work.tasks.memory_maintenance_task
+    schedule:
+      type: cron
+      expr: "0 3 * * *"
+    args: []
+    kwargs: {}
+
+  # Hourly provider health check.
+  # Cron: at minute 0 of every hour.
+  hourly-health-ping:
+    task: omni.work.tasks.health_ping_task
+    schedule:
+      type: cron
+      expr: "0 * * * *"
+    args: []
+    kwargs: {}
+
+  # Every 6 hours, re-embed any memory observations whose embedding is stale
+  # (model changed / missing).
+  every-6h-reembed:
+    task: omni.work.tasks.reembed_task
+    schedule:
+      type: interval
+      every_sec: 21600
+    args: []
+    kwargs: {}

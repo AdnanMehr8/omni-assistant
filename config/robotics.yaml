@@ -1,0 +1,47 @@
+# Robotics defaults for OMNI-ASSISTANT.
+# Consumed by src/omni/robotics/* (math_lib, simulator, ros_bridge, rdt_policy, executor).
+# Example arm models are stored under data/robots/<arm>.yaml and referenced here.
+
+defaults:
+  # Default arm for FK/IK/control demos. Must match a file under data/robots/.
+  arm: two_link
+
+  # Default base for navigation/control demos (a small differential-drive base).
+  base: differential_drive
+
+  # World simulator resolution (meters per cell).
+  grid_resolution_m: 0.05
+
+  # Default occupancy grid size for the 2D nav simulator.
+  default_world:
+    width_m: 20.0
+    height_m: 20.0
+
+  # Default time-step for control loops (seconds).
+  dt_s: 0.1
+
+  # RDT-1B defaults (only used when OMNI_RDT=1)
+  rdt:
+    device: cuda
+    action_horizon: 64
+    state_dim: 128
+    control_frequency_hz: 25
+    # AgiloX / Mobile ALOHA reference robot dims (joint indices, see state_vec.py)
+    embodiment: agilex_aloha
+
+  # ROS2 defaults (only used when OMNI_ROS=1)
+  ros:
+    node_name: omni_robot
+    topics:
+      cmd_vel: /cmd_vel
+      odom: /odom
+      scan: /scan
+      joint_states: /joint_states
+      cameras:
+        front: /camera_front/color/image_raw
+        left: /camera_left/color/image_raw
+        right: /camera_right/color/image_raw
+
+# Robot model directory. Each file is a YAML with Mlist / Glist / Slist for FK/IK/dynamics.
+# `two_link` and `ur5` are required (see §4.24 acceptance criteria).
+robots_dir: data/robots

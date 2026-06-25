@@ -1,0 +1,44 @@
+# OMNI-ASSISTANT CI
+# Runs the test suite (pytest) on every push + PR. The smoke script
+# (scripts/smoke.ps1) is intentionally not part of CI — it spawns a
+# long-running daemon process and is meant for local end-to-end checks.
+
+name: tests
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  pytest:
+    name: pytest (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python-version: ["3.11", "3.12"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: omni-assistant/pyproject.toml
+
+      - name: Install package
+        working-directory: omni-assistant
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[memory]"
+          python -m pip install pytest
+
+      - name: Run pytest
+        working-directory: omni-assistant
+        run: |
+          python -m pytest tests/ -v --tb=short

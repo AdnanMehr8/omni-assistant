@@ -1,0 +1,29 @@
+# UR5 6-DOF arm (canonical Modern Robotics example).
+# Body-frame screw axes and home configuration.
+# Source: Modern Robotics library, examples/code/IK_example.py.
+
+arm: ur5
+description: Universal Robots UR5, 6-DOF (not a real robot pose — minimal model for math demos).
+M:
+  type: matrix
+  # End-effector home pose when all θ = 0
+  data: [[-1, 0,  0, 0.81725],
+         [ 0, 1,  0, 0.19145],
+         [ 0, 0, -1, 0.005491],
+         [ 0, 0,  0, 1.0]]
+Blist:
+  type: list
+  data:
+    - [ 0, 1, 0, -0.0058916, 0,      0.0068916]
+    - [-1, 0, 0,  0,          0.0068916,  0.0068916]
+    - [ 0, 1, 0, -0.0058916, 0,      0.0068916]
+    - [-1, 0, 0,  0,          0.0068916,  0.0068916]
+    - [ 0, 1, 0, -0.0058916, 0,      0.0068916]
+    - [ 0, 0, 0,  0,          0,      0.0068916]
+
+limits:
+  theta_min: [-6.28, -6.28, -6.28, -6.28, -6.28, -6.28]
+  theta_max: [ 6.28,  6.28,  6.28,  6.28,  6.28,  6.28]
+
+default_initial:
+  thetalist: [0.0, -1.5708, 0.0, 0.0, 0.0, 0.0]

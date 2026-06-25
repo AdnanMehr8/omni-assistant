@@ -1,0 +1,45 @@
+# OMNI-ASSISTANT — base runtime
+# All "heavy" deps are marked optional in their respective extras (see pyproject.toml).
+# This file lists the minimum required to run `omni --help` and the CLI in mock mode.
+
+# --- Core runtime (always needed) ---
+typer>=0.12              # CLI
+pyyaml>=6.0              # config yamls
+python-dotenv>=1.0       # .env loading
+pydantic>=2.7            # schemas
+httpx>=0.27              # async HTTP for live providers
+rich>=13.7               # pretty CLI output
+pyyaml>=6.0
+
+# --- Memory / RAG ---
+# sqlite3 is in stdlib
+chromadb>=0.5            # vector store (lazy-imported; degrades to SQLite-only if missing)
+sentence-transformers>=3  # local embeddings (heavy; not required — mock fallback exists)
+
+# --- Daemon (FastAPI + WS + JSON-RPC) ---
+fastapi>=0.115
+uvicorn[standard]>=0.30
+websockets>=12
+
+# --- Continuous work (Celery + Redis) ---
+celery[redis]>=5.4
+redis>=5.0
+
+# --- MCP server (for OpenClaw / peer runtimes) ---
+mcp>=1.0                 # official Python MCP SDK
+
+# --- Crypto / DeFi ---
+requests>=2.32           # CoinGecko + DefiLlama fallbacks
+# numpy for math; not in this file (transitive via sentence-transformers / chromadb)
+
+# --- Robotics (core) ---
+numpy>=2.0               # required by modern_robotics + python_robotics ports
+
+# --- Dev / test ---
+pytest>=8
+pytest-asyncio>=0.23
+ruff>=0.6
+
+# --- Agent runtime (Codex-style chat + VSCode-style code) ---
+pathspec>=0.12            # .gitignore-aware file walking
+watchdog>=4.0             # filesystem watcher (optional; degrades gracefully)

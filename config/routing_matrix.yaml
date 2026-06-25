@@ -1,0 +1,85 @@
+# Routing matrix — maps (task_type, complexity, modality) → ordered provider list.
+# Consumed by src/omni/router/routing_matrix.py. First provider in `primary` is tried first;
+# if rate-limited / unhealthy / circuit-broken, fall through to `fallback` providers in order.
+# Last resort: mock.
+#
+# This mirrors the spec §1 capability-based routing table.
+
+matrix:
+  quick_chat:
+    complexity: low
+    modality: text
+    primary: [groq, cloudflare]
+    fallback: [openrouter, together, mock]
+
+  code_generation:
+    complexity: medium-high
+    modality: text
+    primary: [nvidia_nim, together]
+    fallback: [groq, openrouter, fireworks, mock]
+
+  code_review:
+    complexity: medium
+    modality: text
+    primary: [groq, nvidia_nim]
+    fallback: [together, openrouter, mock]
+
+  image_analysis:
+    complexity: medium
+    modality: vision
+    primary: [google_ai, nvidia_nim]
+    fallback: [openrouter, replicate, mock]
+
+  video_understanding:
+    complexity: high
+    modality: video
+    primary: [google_ai, replicate]
+    fallback: [nvidia_nim, mock]
+
+  long_document_analysis:
+    complexity: high
+    modality: long_context
+    primary: [google_ai, openrouter]
+    fallback: [nvidia_nim, groq, mock]
+
+  real_time_voice:
+    complexity: low-medium
+    modality: audio
+    primary: [groq, cloudflare]
+    fallback: [openrouter, mock]
+
+  image_generation:
+    complexity: medium
+    modality: image_gen
+    primary: [replicate, huggingface]
+    fallback: [cloudflare, mock]
+
+  video_generation:
+    complexity: high
+    modality: video_gen
+    primary: [replicate]
+    fallback: [mock]
+
+  complex_reasoning:
+    complexity: high
+    modality: text
+    primary: [nvidia_nim, openrouter]
+    fallback: [groq, together, mock]
+
+  crypto_audit:
+    complexity: high
+    modality: code
+    primary: [together, nvidia_nim]
+    fallback: [openrouter, groq, mock]
+
+  robotics_command:
+    complexity: medium
+    modality: text
+    primary: [groq, nvidia_nim]
+    fallback: [openrouter, cloudflare, mock]
+
+  general:
+    complexity: medium
+    modality: text
+    primary: [groq, nvidia_nim, google_ai]
+    fallback: [openrouter, together, fireworks, cloudflare, mock]

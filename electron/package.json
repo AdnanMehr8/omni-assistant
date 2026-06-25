@@ -1,0 +1,17 @@
+{
+  "name": "omni-assistant-electron",
+  "version": "0.1.0",
+  "private": true,
+  "main": "dist/main.js",
+  "description": "OMNI-ASSISTANT native desktop shell.",
+  "scripts": {
+    "dev": "npx tsc && npx electron .",
+    "build": "npx tsc && npx electron-builder --config electron-builder.yml",
+    "postinstall": "npx tsc"
+  },
+  "devDependencies": {
+    "electron": "^32.0.0",
+    "electron-builder": "^25.0.0",
+    "typescript": "^5.5.0"
+  }
+}

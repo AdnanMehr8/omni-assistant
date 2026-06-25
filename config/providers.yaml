@@ -1,0 +1,95 @@
+# Provider catalog for OMNI-ASSISTANT.
+# This file is the SINGLE SOURCE OF TRUTH for provider capabilities and
+# free-tier rate limits (from spec §1 + 9router's spec table).
+# Consumed by src/omni/router/catalog.py and src/omni/openclaw_bridge/export.py.
+#
+# Schema per provider:
+#   key:           identifier used in code (matches providers/<name>.py filename)
+#   display_name:  shown in UI / logs
+#   env_key:       name of the env var holding the API key (None = always available)
+#   base_url:      OpenAI-compatible base URL for the live adapter
+#   rate_per_min:  free-tier rate limit (token-bucket capacity)
+#   capabilities:  which modalities/tasks this provider is good at
+#   priority:      default rank for the capability-based router (lower = preferred)
+
+providers:
+  - key: nvidia_nim
+    display_name: NVIDIA NIM
+    env_key: NVIDIA_NIM_API_KEY
+    base_url: https://integrate.api.nvidia.com/v1
+    rate_per_min: 10
+    capabilities: [vision, code, reasoning, long_context]
+    priority: 1
+
+  - key: groq
+    display_name: Groq
+    env_key: GROQ_API_KEY
+    base_url: https://api.groq.com/openai/v1
+    rate_per_min: 30
+    capabilities: [text, streaming, code]
+    priority: 1
+
+  - key: google_ai
+    display_name: Google AI Studio
+    env_key: GOOGLE_AI_API_KEY
+    base_url: https://generativelanguage.googleapis.com/v1beta
+    rate_per_min: 15
+    capabilities: [vision, video, long_context, text]
+    priority: 1
+
+  - key: together
+    display_name: Together AI
+    env_key: TOGETHER_API_KEY
+    base_url: https://api.together.xyz/v1
+    rate_per_min: 60
+    capabilities: [text, code, embeddings]
+    priority: 2
+
+  - key: fireworks
+    display_name: Fireworks AI
+    env_key: FIREWORKS_API_KEY
+    base_url: https://api.fireworks.ai/inference/v1
+    rate_per_min: 60
+    capabilities: [text, code, fallback]
+    priority: 3
+
+  - key: openrouter
+    display_name: OpenRouter
+    env_key: OPENROUTER_API_KEY
+    base_url: https://openrouter.ai/api/v1
+    rate_per_min: 20
+    capabilities: [text, code, reasoning, fallback]
+    priority: 2
+
+  - key: huggingface
+    display_name: Hugging Face Inference
+    env_key: HUGGINGFACE_API_KEY
+    base_url: https://api-inference.huggingface.co/models
+    rate_per_min: 30
+    capabilities: [text, embeddings, open_models]
+    priority: 2
+
+  - key: replicate
+    display_name: Replicate
+    env_key: REPLICATE_API_KEY
+    base_url: https://api.replicate.com/v1
+    rate_per_min: 30
+    capabilities: [image_gen, video_gen, audio]
+    priority: 2
+
+  - key: cloudflare
+    display_name: Cloudflare Workers AI
+    env_key: CLOUDFLARE_API_TOKEN
+    base_url: https://api.cloudflare.com/client/v4/accounts/{CLOUDFLARE_ACCOUNT_ID}/ai/run
+    rate_per_min: 30
+    capabilities: [text, edge, low_latency]
+    priority: 2
+
+# Mock provider — always available, used when OMNI_LIVE=0 or no keys configured.
+mock:
+  key: mock
+  display_name: Mock Provider (deterministic)
+  env_key: null
+  rate_per_min: 10000
+  capabilities: [text, code, reasoning, vision, video, audio, image_gen, video_gen, embeddings]
+  priority: 0  # fallback of last resort — picked only if nothing else is available
